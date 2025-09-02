@@ -1,0 +1,3 @@
+properties.folder.name=${properties.folder.name}
+properties.file.name=${properties.file.name}
+app.version=${properties.app.version}
