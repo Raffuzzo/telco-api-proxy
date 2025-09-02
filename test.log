@@ -1,0 +1,30 @@
+THIS IS AN EXAMPLE HOW IT WORKS --> ALL LOGS HERE
+
+AN ORIGINAL FLOW CALLS THE PROXY:
+
+2025-09-02 12:35:01,385 | DEBUG  | SubmissionProcessor | de5ffc29-87fc-4ebf-9118-cbc96ec529b4 | 12 |  | xxx | 2t9H3ylcKT | subscriptionSubmission | add Header x-sdp-exchange-id:de5ffc29-87fc-4ebf-9118-cbc96ec529b4
+2025-09-02 12:35:01,386 | DEBUG  | SubmissionProcessor | de5ffc29-87fc-4ebf-9118-cbc96ec529b4 | 12 |  | xxx | 2t9H3ylcKT | subscriptionSubmission | request {"transactionId":"2t9H3ylcKT","opcoId":12,"opcoCustomerId":"xxx","dhServiceId":"xxx","serviceId":"test-xxx-938c-4a65-aa6d-1ba9868f4509","productId":"xxx-1e1e-4941-b2c3-7c188371a4c4","status":"PENDING","dateActivated":"2025-09-02T12:35:01Z","dateExpiry":null,"dateRenewal":"2025-10-02T12:35:01Z","subscriptionManagementLink":"https://e2e.xxx.com:8443/w3n/HxUGB2JDUWZ0bYjc%3D"}
+2025-09-02 12:35:01,386 | DEBUG  | SubmissionProcessor | de5ffc29-87fc-4ebf-9118-cbc96ec529b4 | 12 |  | xxx | 2t9H3ylcKT | subscriptionSubmission | getURI  http://192.167.xxx.xxx:xxx/telco-api-proxy-partner/v1/api/opcos/12/subscriptionStatusChangeNotify
+2025-09-02 12:35:02,307 | INFO   | SubmissionProcessor | de5ffc29-87fc-4ebf-9118-cbc96ec529b4 | 12 |  | xxx | 2t9H3ylcKT | subscriptionSubmission | POST http://192.167.2.8:8580/telco-api-proxy-partner/v1/api/opcos/12/subscriptionStatusChangeNotify - statusLine HTTP/1.1 200 OK - time: 922ms
+2025-09-02 12:35:02,307 | DEBUG  | SubmissionProcessor | de5ffc29-87fc-4ebf-9118-cbc96ec529b4 | 12 |  | xxx | 2t9H3ylcKT | subscriptionSubmission | response: {"transactionId":"2t9H3ylcKT","responseCode":"OK"}
+
+
+
+PROXY ORIGINAL ENDPOINT API CALL:
+2025-09-02 12:35:01,396 | INFO   | PartnerRestService | de5ffc29-87fc-4ebf-9118-cbc96ec529b4 |  |  |  |  |  | Entered PartnerRestService
+2025-09-02 12:35:01,412 | INFO   | PartnerRestService | de5ffc29-87fc-4ebf-9118-cbc96ec529b4 |  |  |  |  |  | Received request for opcoId: 12, apiId: subscriptionStatusChangeNotify
+2025-09-02 12:35:01,412 | INFO   | PartnerCoreDalService | de5ffc29-87fc-4ebf-9118-cbc96ec529b4 |  |  |  |  |  | FindApiConfigByOpcoIdAndApiId opcoId [12] apiId [subscriptionStatusChangeNotify]
+2025-09-02 12:35:01,467 | INFO   | PartnerRestService | de5ffc29-87fc-4ebf-9118-cbc96ec529b4 |  |  |  |  |  | DB OPCO API PROXY CONF: OpcoApiConfiguration{id=1, opcoId=12, opcoName='xxx', countryCode='IT', apiId='subscriptionStatusChangeNotify', apiHostname='https://ml-in-2.apps.partner.it', apiEndpointPath='/test/asg/SubscriptionStatusChangeNotify', httpMethod=POST, isActive=true}
+2025-09-02 12:35:01,468 | DEBUG  | OpcoBaseClient  | de5ffc29-87fc-4ebf-9118-cbc96ec529b4 |  |  |  |  |  | Executing POST call to URL: https://ml-in-2.apps.partner.it/test/asg/SubscriptionStatusChangeNotify, payload: {"transactionId":"2t9H3ylcKT","opcoId":12,"opcoCustomerId":"xxx","dhServiceId":"uw7xxx","serviceId":"test-xxx-938c-4a65-aa6d-1ba9868f4509","productId":"xxx-1e1e-4941-b2c3-7c188371a4c4","status":"PENDING","dateActivated":"2025-09-02T12:35:01Z","dateExpiry":null,"dateRenewal":"2025-10-02T12:35:01Z","subscriptionManagementLink":"https://e2e.xxx.com:8443/w3n/NClufvYXOHyC2CMnxumT9HxUGB2JDUWZ0bYjc%3D"}, timestamp: 2025-09-02T12:35:01.468Z
+2025-09-02 12:35:01,468 | DEBUG  | OpcoBaseClient  | de5ffc29-87fc-4ebf-9118-cbc96ec529b4 |  |  |  |  |  | add Header x-api-key:xxx
+2025-09-02 12:35:01,468 | DEBUG  | OpcoBaseClient  | de5ffc29-87fc-4ebf-9118-cbc96ec529b4 |  |  |  |  |  | add Header x-client-name:partner-gdh
+2025-09-02 12:35:01,531 | DEBUG  | OpcoBaseClient  | de5ffc29-87fc-4ebf-9118-cbc96ec529b4 |  |  |  |  |  | request {"transactionId":"2t9H3ylcKT","opcoId":12,"opcoCustomerId":"xxx","dhServiceId":"xxx","serviceId":"test-xxx-938c-4a65-aa6d-1ba9868f4509","productId":"xxx-1e1e-4941-b2c3-7c188371a4c4","status":"PENDING","dateActivated":"2025-09-02T12:35:01Z","dateExpiry":null,"dateRenewal":"2025-10-02T12:35:01Z","subscriptionManagementLink":"https://e2e.xxxx.com:8443/w3n/NClufvYXOHyC2CMnxumT9HxUGB2JDUWZ0bYjc%3D"}
+2025-09-02 12:35:01,531 | DEBUG  | OpcoBaseClient  | de5ffc29-87fc-4ebf-9118-cbc96ec529b4 |  |  |  |  |  | getURI  https://ml-in-2.apps.partner.it/test/asg/SubscriptionStatusChangeNotify
+2025-09-02 12:35:02,306 | INFO   | OpcoBaseClient  | de5ffc29-87fc-4ebf-9118-cbc96ec529b4 |  |  |  |  |  | POST https://ml-in-2.apps.partner.it/test/asg/SubscriptionStatusChangeNotify - statusLine HTTP/1.1 200 OK - time: 775ms
+2025-09-02 12:35:02,306 | DEBUG  | OpcoBaseClient  | de5ffc29-87fc-4ebf-9118-cbc96ec529b4 |  |  |  |  |  | response: {"transactionId":"2t9H3ylcKT","responseCode":"OK"}
+
+
+TRACE OF THE RESPONSE OF ORIGINAL CALL WITH ALL DETAILS LOGS INFO (YOU CAN LOG IT OR NOT BASED ON YOUR LOG LEVEL INFO)
+2025-09-02 12:35:02,308 | INFO   | SubmissionProcessor | de5ffc29-87fc-4ebf-9118-cbc96ec529b4 | 12 |  | xxx | 2t9H3ylcKT | subscriptionSubmission | x-opco-api-log: PROXY LOG INFO: timestamp 2025-09-02T12:35:01.468Z | request {"transactionId":"2t9H3ylcKT","opcoId":12,"opcoCustomerId":"xxx","dhServiceId":"xxxx","serviceId":"test-xxx-938c-4a65-aa6d-1ba9868f4509",
+"productId":"xxxx-1e1e-4941-b2c3-7c188371a4c4","status":"PENDING","dateActivated":"2025-09-02T12:35:01Z","dateExpiry":null,"dateRenewal":"2025-10-02T12:35:01Z","subscriptionManagementLink":"https://e2e.xxx.com:8443/w3n/HyC2CMnxumT9HxUGB2JDUWZ0bYjc%3D"} | 
+getURI https://ml-in-2.apps.partner.it/test/asg/SubscriptionStatusChangeNotify - statusLine HTTP/1.1 200 OK - time: 838ms | response: {"transactionId":"2t9H3ylcKT","responseCode":"OK"}
